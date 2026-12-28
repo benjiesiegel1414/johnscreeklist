@@ -13,9 +13,9 @@ const CITY = "Johns Creek";
 // ---------- Payments ----------
 // Stripe payment links. Leave a value empty ("") until the link exists: every button that would use it
 // then sends people to the contact page instead, so nothing on the site is ever a dead checkout link.
-const STRIPE_FEATURED_MONTHLY = "";  // Featured listing, $19/month
-const STRIPE_FEATURED_LIFETIME = ""; // Featured listing, $49 one time (lifetime)
-const STRIPE_JOB_POST = "";          // Featured job post, $19/month
+const STRIPE_FEATURED_MONTHLY = "https://buy.stripe.com/8x24gAbUN6Cq3zN8gM1Fe0H";  // Featured listing, $19/month
+const STRIPE_FEATURED_LIFETIME = "https://buy.stripe.com/5kQdRa6At5ym0nB0Ok1Fe0I"; // Featured listing, $49 one time (lifetime)
+const STRIPE_JOB_POST = "https://buy.stripe.com/28E28s0c58Ky9YbbsY1Fe0J";          // Featured job post, $19/month
 const STRIPE_GUEST_ARTICLE = "";     // Guest article / sponsored guide, $49
 const absUrl = (u) => u.startsWith("/") ? SITE + u : u;
 const payLink = (stripeUrl, topic) => stripeUrl || `/contact/?topic=${topic}#paid-options`;
