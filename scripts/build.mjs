@@ -1356,6 +1356,7 @@ const faqLD = (faqs) => ({ "@context": "https://schema.org", "@type": "FAQPage",
   add("/photo-credits/", layout({ title: "Photo Credits | Johns Creek List", description: "Credits and licenses for the place photos used on JohnsCreekList.com.", urlPath: "/photo-credits/",
     body: pageHead(crumbs, "Photo credits", "") + `<div class="wrap" style="padding:44px 0"><div class="prose prose-narrow">
     <p>The place photos behind our page headers and area tiles come from Wikimedia Commons. Every photo was changed for this site: each one was cropped, blurred and tinted. Thank you to the photographers who share their work.</p>
+    <p>The other area images on this site are illustrations made with AI to suggest the feel of each area. They are not photographs of the places.</p>
     <ul class="credit-list">${pc.photos.map(c => `<li><strong>${esc(c.place)}</strong><span>&ldquo;<a href="${c.source}" rel="noopener">${esc(c.title)}</a>&rdquo; by ${esc(c.author)}, licensed under <a href="${c.licenseUrl}" rel="noopener license">${esc(c.license)}</a>. Cropped, blurred and tinted. Used on: ${esc(c.usedOn)}.</span></li>`).join("")}</ul>
     <p>Photos shared under CC BY-SA 4.0 stay under that license in their edited form, so you may reuse our edited versions under the same terms. Photos on individual business listings are supplied by the business. Questions about a photo? Email <a href="mailto:hello@johnscreeklist.com">hello@johnscreeklist.com</a></p>
     </div></div>`, jsonld: [crumbsLD(crumbs)] }), "0.2");
