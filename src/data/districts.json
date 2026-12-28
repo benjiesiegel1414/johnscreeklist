@@ -1,0 +1,383 @@
+{
+ "medley": {
+  "name": "Medley",
+  "schema": "ShoppingCenter",
+  "street": "2140 Medley Blvd",
+  "zip": "30097",
+  "checked": "2026-12-27",
+  "glance": [
+   [
+    "Address",
+    "2140 Medley Blvd, Johns Creek, GA 30097"
+   ],
+   [
+    "Opened",
+    "October 29, 2026 (first phase)"
+   ],
+   [
+    "Hours",
+    "Each shop and restaurant keeps its own hours"
+   ],
+   [
+    "Concierge",
+    "<a href=\"tel:6782188648\">(678) 218-8648</a>, call or text"
+   ],
+   [
+    "Getting there",
+    "Johns Creek Parkway at McGinnis Ferry Road"
+   ],
+   [
+    "Size",
+    "43 acres, about 125,000 sq ft of shops and restaurants"
+   ]
+  ],
+  "sources": [
+   {
+    "name": "Medley Johns Creek: official site",
+    "url": "https://medleyjohnscreek.com/"
+   },
+   {
+    "name": "Medley: events",
+    "url": "https://medleyjohnscreek.com/events"
+   },
+   {
+    "name": "City of Johns Creek: Medley breaks ground in the Johns Creek Town Center",
+    "url": "https://johnscreekga.gov/news/2025/01/medley-breaks-ground-in-the-johns-creek-town-center/"
+   },
+   {
+    "name": "City of Johns Creek: major redevelopment projects",
+    "url": "https://johnscreekga.gov/departments/economic-development/major-redevelopment-projects"
+   },
+   {
+    "name": "The Atlanta Journal-Constitution: Johns Creek's Medley project opens",
+    "url": "https://www.ajc.com/business/2026/10/johns-creeks-medley-project-opens-ushering-new-era-for-atlanta-suburb/"
+   },
+   {
+    "name": "FOX 5 Atlanta: first look at Medley",
+    "url": "https://www.fox5atlanta.com/news/your-first-look-johns-creek-live-work-play-destination-medley"
+   }
+  ],
+  "hubLabel": "Overview",
+  "hub": {
+   "title": "Medley Johns Creek Guide: Restaurants, Shops, Parking & Events",
+   "meta": "A local guide to Medley in Johns Creek, GA: restaurants, shops, The Plaza, the winter ice rink, hours, how to get there and what is nearby in the Town Center.",
+   "h1": "Medley Johns Creek: The Complete Guide",
+   "sub": "What to eat, where to shop and what to do at the new heart of the Johns Creek Town Center.",
+   "faqs": [
+    {
+     "q": "What is Medley in Johns Creek?",
+     "a": "Medley is a 43-acre mixed-use district with restaurants, shops, apartments, offices and a 25,000-square-foot plaza. It was developed by Toro Development Company as the centerpiece of the 192-acre Johns Creek Town Center."
+    },
+    {
+     "q": "When did Medley open?",
+     "a": "The first phase of Medley opened on October 29, 2026, with a ribbon cutting during a three-day grand opening celebration."
+    },
+    {
+     "q": "Where is Medley?",
+     "a": "Medley is at 2140 Medley Blvd, Johns Creek, GA 30097, at Johns Creek Parkway and McGinnis Ferry Road, on the site of a former office campus."
+    },
+    {
+     "q": "What are Medley's hours?",
+     "a": "There is no single set of hours. Each shop and restaurant keeps its own schedule, so check the listing or Medley's online directory before you go."
+    }
+   ]
+  },
+  "pages": [
+   {
+    "slug": "restaurants",
+    "label": "Restaurants",
+    "title": "Medley Johns Creek Restaurants: Where to Eat, Hours and Phone Numbers",
+    "meta": "Restaurants, coffee and dessert at Medley in Johns Creek, GA, with hours and phone numbers: STIR, Rena's Italian Fishery & Grill, Lily Sushi Bar, Fadó Irish Pub and more.",
+    "h1": "Medley Restaurants: Where to Eat at Medley",
+    "sub": "Sit-down dinners, casual lunches, coffee and dessert at Medley, with hours and phone numbers.",
+    "listings": [
+     "stir-medley",
+     "renas-italian-fishery-and-grill",
+     "lily-sushi-bar-medley",
+     "fado-irish-pub-medley",
+     "knuckies-eatery-medley",
+     "playa-bowls-medley",
+     "summit-coffee-medley",
+     "five-daughters-bakery-medley",
+     "cookie-fix-medley",
+     "amorino-gelato-medley"
+    ],
+    "listingsHeading": "Medley restaurants in our directory",
+    "faqs": [
+     {
+      "q": "What restaurants are at Medley in Johns Creek?",
+      "a": "Restaurants in our directory at Medley include STIR, Rena's Italian Fishery & Grill, Lily Sushi Bar, Fadó Irish Pub, Knuckies Eatery and Playa Bowls, plus Summit Coffee, Five Daughters Bakery, Cookie Fix and Amorino Gelato."
+     },
+     {
+      "q": "Do I need a reservation at Medley restaurants?",
+      "a": "For weekend dinner at the sit-down restaurants, booking ahead is a good idea. Medley's concierge can also help with dining reservations at (678) 218-8648."
+     },
+     {
+      "q": "Where can I get coffee at Medley?",
+      "a": "Summit Coffee is the coffee shop at Medley, and Five Daughters Bakery also serves specialty coffee with its donuts."
+     }
+    ]
+   },
+   {
+    "slug": "shopping",
+    "label": "Shopping",
+    "title": "Medley Johns Creek Stores: Shops, Hours and What to Know",
+    "meta": "Stores at Medley in Johns Creek, GA: Trader Joe's, Sephora, Hollow Oak, High Country Outfitters, Moop's Boutique, Makers Market and Burdlife, with hours and tips.",
+    "h1": "Medley Stores: The Shopping Guide",
+    "sub": "Local boutiques and national names at Medley, with store hours and tips.",
+    "listings": [
+     "trader-joes-medley",
+     "sephora-medley",
+     "hollow-oak",
+     "high-country-outfitters-medley",
+     "moops-boutique-medley",
+     "makers-market-medley",
+     "burdlife-medley"
+    ],
+    "listingsHeading": "Medley stores in our directory",
+    "faqs": [
+     {
+      "q": "What stores are at Medley in Johns Creek?",
+      "a": "Stores in our directory at Medley include Trader Joe's, Sephora, Hollow Oak, High Country Outfitters, Moop's Boutique, Makers Market and Burdlife. More shops have been announced, so check Medley's directory for the current list."
+     },
+     {
+      "q": "Is there a Trader Joe's in Johns Creek?",
+      "a": "Yes. Trader Joe's is at Medley, 2140 Medley Blvd, Suite 1000."
+     },
+     {
+      "q": "Is there a bookstore at Medley?",
+      "a": "Yes. Hollow Oak is a locally owned bookstore and shop at Medley that carries books, stationery, art and goods for the home."
+     }
+    ]
+   },
+   {
+    "slug": "things-to-do",
+    "label": "Things to do",
+    "title": "Things to Do at Medley Johns Creek: The Plaza, Ice Skating and Events",
+    "meta": "Things to do at Medley in Johns Creek, GA: events on The Plaza, the Tree Bar, Skate the Plaza ice rink, shopping, dining and The Boardwalk at Town Center nearby.",
+    "h1": "Things to Do at Medley",
+    "sub": "Events on The Plaza, winter ice skating, shopping, dining and a park a short walk away.",
+    "listings": [
+     "skate-the-plaza-at-medley",
+     "the-boardwalk-at-town-center",
+     "hollow-oak",
+     "fado-irish-pub-medley"
+    ],
+    "listingsHeading": "Things to do at and near Medley",
+    "faqs": [
+     {
+      "q": "Is there ice skating at Medley?",
+      "a": "Yes, in season. Skate the Plaza is an open-air rink on The Plaza that runs from November 27, 2026 through February 7, 2027. Check Medley's events page for session times and prices."
+     },
+     {
+      "q": "What is The Plaza at Medley?",
+      "a": "The Plaza is a 25,000-square-foot gathering space at the center of Medley with a stage and a large screen. Medley plans more than 100 community events a year there."
+     },
+     {
+      "q": "What is the Tree Bar?",
+      "a": "The Tree Bar is an outdoor bar built around a willow oak that was preserved from the office campus that used to stand on the site."
+     }
+    ]
+   },
+   {
+    "slug": "parking",
+    "label": "Parking and hours",
+    "title": "Medley Johns Creek Parking, Hours and Directions",
+    "meta": "How to get to Medley in Johns Creek, GA, where it is, how hours work, who to call and tips for busy event nights.",
+    "h1": "Medley Parking, Hours and Directions",
+    "sub": "Where Medley is, how hours work and how to plan around busy nights.",
+    "faqs": [
+     {
+      "q": "What is the address of Medley?",
+      "a": "Medley's address is 2140 Medley Blvd, Johns Creek, GA 30097. It sits at Johns Creek Parkway and McGinnis Ferry Road in the Johns Creek Town Center."
+     },
+     {
+      "q": "Who do I call with a question about Medley?",
+      "a": "Medley's concierge can be reached by call or text at (678) 218-8648 for wayfinding, gift cards and dining reservations."
+     },
+     {
+      "q": "When is Medley busiest?",
+      "a": "Weekend evenings and event nights on The Plaza draw the biggest crowds, so arrive a little early or use a rideshare on those nights."
+     }
+    ]
+   }
+  ]
+ },
+ "medlock-crossing": {
+  "name": "Medlock Crossing",
+  "schema": "ShoppingCenter",
+  "street": "9700 Medlock Bridge Rd",
+  "zip": "30097",
+  "checked": "2026-12-27",
+  "glance": [
+   [
+    "Address",
+    "9700 Medlock Bridge Rd, Johns Creek, GA 30097"
+   ],
+   [
+    "Hours",
+    "Each business keeps its own hours"
+   ],
+   [
+    "Anchor",
+    "Regal Medlock Crossing, a 14-screen movie theater"
+   ],
+   [
+    "Getting there",
+    "Medlock Bridge Road (State Route 141) at State Bridge Road"
+   ],
+   [
+    "Entrances",
+    "Four entrances into the center"
+   ],
+   [
+    "Size",
+    "About 21 acres and 160,000 sq ft, with 40+ businesses"
+   ]
+  ],
+  "sources": [
+   {
+    "name": "City of Johns Creek: major redevelopment projects (Medlock Crossing description)",
+    "url": "https://johnscreekga.gov/departments/economic-development/major-redevelopment-projects"
+   },
+   {
+    "name": "Glazer Properties: Medlock Crossing brochure",
+    "url": "https://glazer.com/media/uploads/med/medlock-crossing-brochure_04_27_22.pdf"
+   },
+   {
+    "name": "CommercialSearch: Medlock Crossing property profile",
+    "url": "https://www.commercialsearch.com/commercial-property/us/ga/johns-creek/medlock-crossing-1/"
+   },
+   {
+    "name": "Regal: theaters and showtimes",
+    "url": "https://www.regmovies.com/"
+   }
+  ],
+  "hubLabel": "Overview",
+  "hub": {
+   "title": "Medlock Crossing Johns Creek Guide: Restaurants, Regal Movies and Shops",
+   "meta": "A local guide to Medlock Crossing in Johns Creek, GA: the Regal movie theater, restaurants from Korean barbecue to Thai, specialty shops, parking and how to get there.",
+   "h1": "Medlock Crossing: The Complete Guide",
+   "sub": "Dinner and a movie, coffee, specialty shops and services at State Bridge and Medlock Bridge roads.",
+   "faqs": [
+    {
+     "q": "Where is Medlock Crossing?",
+     "a": "Medlock Crossing is at 9700 Medlock Bridge Rd, Johns Creek, GA 30097, at the intersection of Medlock Bridge Road (State Route 141) and State Bridge Road."
+    },
+    {
+     "q": "What is at Medlock Crossing?",
+     "a": "The center is anchored by the 14-screen Regal Medlock Crossing movie theater and has more than 40 businesses, including restaurants, coffee and dessert shops, specialty stores such as Fleet Feet and Soccer Village, and salons and medical offices."
+    },
+    {
+     "q": "What are Medlock Crossing's hours?",
+     "a": "Each business sets its own hours. Check the listing for the restaurant, shop or showtime you want before you go."
+    }
+   ]
+  },
+  "pages": [
+   {
+    "slug": "restaurants",
+    "label": "Restaurants",
+    "title": "Medlock Crossing Restaurants in Johns Creek: Where to Eat Near the Regal",
+    "meta": "Restaurants at Medlock Crossing in Johns Creek, GA, with hours and phone numbers: ARI Korean BBQ, Nara Cuisine & Lounge, The Kickin' Crab, Chaba Thai, Kanpeki Tonkatsu and more.",
+    "h1": "Medlock Crossing Restaurants: Where to Eat",
+    "sub": "Korean barbecue, Thai, seafood boils, pizza, burgers, coffee and dessert, all a short walk from the movie theater.",
+    "listings": [
+     "ari-korean-bbq",
+     "nara-cuisine-and-lounge",
+     "the-kickin-crab-johns-creek",
+     "chaba-thai",
+     "kanpeki-tonkatsu",
+     "the-burger-factory",
+     "romeos-ny-pizza",
+     "cest-la-vie-bakery-and-cafe",
+     "alchemist-trading-co"
+    ],
+    "listingsHeading": "Medlock Crossing restaurants in our directory",
+    "faqs": [
+     {
+      "q": "What restaurants are at Medlock Crossing?",
+      "a": "Restaurants in our directory at Medlock Crossing include ARI Korean BBQ & The Cakeshop, Nara Cuisine & Lounge, The Kickin' Crab, Chaba Thai, Kanpeki Tonkatsu, The Burger Factory and Romeo's NY Pizza, plus C'est La Vie Bakery & Cafe and Alchemist Trading Co for coffee."
+     },
+     {
+      "q": "Where can I eat before a movie at Regal Medlock Crossing?",
+      "a": "Everything in the center is within walking distance of the theater. Romeo's NY Pizza is next to the Regal for a quick slice, and the sit-down restaurants work well if you leave extra time."
+     },
+     {
+      "q": "What is open late at Medlock Crossing?",
+      "a": "ARI Korean BBQ lists hours until midnight Monday through Thursday and 1am on Friday and Saturday, and Nara Cuisine & Lounge lists hours until 1am on Friday and Saturday. Call ahead to confirm."
+     }
+    ]
+   },
+   {
+    "slug": "shopping",
+    "label": "Shops and services",
+    "title": "Medlock Crossing Shops and Services in Johns Creek",
+    "meta": "Shops and services at Medlock Crossing in Johns Creek, GA: Fleet Feet, Soccer Village, Uptown Eye Boutique, Jonpaul's Salon and Spa for Men and more, with hours and phone numbers.",
+    "h1": "Medlock Crossing Shops and Services",
+    "sub": "Specialty sports stores, eye care, grooming and everyday services in one center.",
+    "listings": [
+     "fleet-feet-johns-creek",
+     "soccer-village-johns-creek",
+     "uptown-eye-boutique",
+     "jonpauls-salon-and-spa-for-men",
+     "sweet-peach-wax-and-sugaring-studio-johns-creek"
+    ],
+    "listingsHeading": "Medlock Crossing shops and services in our directory",
+    "faqs": [
+     {
+      "q": "What stores are at Medlock Crossing?",
+      "a": "Specialty stores in our directory include Fleet Feet Johns Creek for running shoes and Soccer Village for cleats and jerseys. The center also has services such as Uptown Eye Boutique, Jonpaul's Salon and Spa for Men and Sweet Peach Wax & Sugaring Studio."
+     },
+     {
+      "q": "Is there a grocery store at Medlock Crossing?",
+      "a": "Not in the center itself. Publix, Target and Home Depot are in neighboring shopping centers at the same intersection."
+     }
+    ]
+   },
+   {
+    "slug": "things-to-do",
+    "label": "Things to do",
+    "title": "Things to Do at Medlock Crossing: Regal Movies, Dinner and Dessert",
+    "meta": "Things to do at Medlock Crossing in Johns Creek, GA: movies at the 14-screen Regal with RPX and recliners, dinner, dessert and coffee within walking distance.",
+    "h1": "Things to Do at Medlock Crossing",
+    "sub": "A movie at the Regal, dinner before or after, and dessert or coffee to finish the night.",
+    "listings": [
+     "regal-medlock-crossing",
+     "ari-korean-bbq",
+     "cest-la-vie-bakery-and-cafe",
+     "alchemist-trading-co"
+    ],
+    "listingsHeading": "A night out at Medlock Crossing",
+    "faqs": [
+     {
+      "q": "Is there a movie theater in Johns Creek?",
+      "a": "Yes. Regal Medlock Crossing is a 14-screen theater at 9700 Medlock Bridge Rd with reclining seats and an RPX premium large-format auditorium."
+     },
+     {
+      "q": "How long has the Regal been at Medlock Crossing?",
+      "a": "Regal has anchored Medlock Crossing since 1999."
+     }
+    ]
+   },
+   {
+    "slug": "parking",
+    "label": "Parking and hours",
+    "title": "Medlock Crossing Parking, Hours and Directions (Johns Creek, GA)",
+    "meta": "How to get to Medlock Crossing in Johns Creek, GA, where to park, which entrance to use and how hours work for the Regal, restaurants and shops.",
+    "h1": "Medlock Crossing Parking, Hours and Directions",
+    "sub": "Where to turn in, where to park and when the lots are busiest.",
+    "faqs": [
+     {
+      "q": "Where do I park at Medlock Crossing?",
+      "a": "Parking is in the surface lots that wrap the center. The spaces closest to the Regal fill first on weekend evenings, so allow a few extra minutes before a movie."
+     },
+     {
+      "q": "How many entrances does Medlock Crossing have?",
+      "a": "The center has four entrances, so use the one closest to your stop."
+     }
+    ]
+   }
+  ]
+ }
+}
