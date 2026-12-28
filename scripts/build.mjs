@@ -176,9 +176,11 @@ const evWhen = (e) => fmtDate(e.start) + (e.end && e.end !== e.start ? " to " + 
 const mapsLink = (p) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + (p.address || "Johns Creek, GA"));
 
 // ---------- Shared chrome ----------
+// Real, licensed place photos (src/static/photos/<name>.jpg, credits in src/data/photo-credits.json) take priority over the palette gradients in src/covers.
+const photo = (name) => fs.existsSync(path.join(SRC, "static/photos", name + ".jpg")) ? `/photos/${name}.jpg` : "";
 const logoSymbol = read("assets/logo-symbol.svg");
 const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${logoSymbol}</svg>`;
-const logo = (light) => `<a class="brand" href="/" aria-label="Johns Creek List home"><span class="logo-tile${light ? " logo-tile-light" : ""}"><svg width="36" height="36" viewBox="0 0 64 64"><use href="#logo"/></svg></span><span class="brand-name">Johns Creek List<span>Johns Creek, Georgia</span></span></a>`;
+const logo = (light) => `<a class="brand" href="/" aria-label="Johns Creek List home"><span class="logo-tile${light ? " logo-tile-light" : ""}"><svg width="46" height="46" viewBox="0 0 64 64"><use href="#logo"/></svg></span><span class="brand-name">Johns Creek List<span>Johns Creek, Georgia</span></span></a>`;
 
 const NAV = [["/blog/", "News"], ["/directory/", "Directory"], ["/restaurants/", "Eat and Drink"], ["/services/", "Services"], ["/things-to-do/", "Things to Do"], ["/events/", "Events"], ["/jobs/", "Jobs"], ["/advertise/", "Advertise"]];
 
@@ -197,10 +199,12 @@ const footer = `
       <div><h2 class="foot-h">Popular guides</h2><ul><li><a href="/medley/">Medley guide</a></li><li><a href="/medlock-crossing/">Medlock Crossing guide</a></li><li><a href="/areas/">Browse by area</a></li><li><a href="/services/dentists/">Dentists</a></li><li><a href="/services/hvac/">HVAC and AC repair</a></li><li><a href="/services/veterinarians/">Veterinarians</a></li></ul></div>
       <div><h2 class="foot-h">Work with us</h2><ul><li><a href="/add-your-business/">Add your business</a></li><li><a href="/jobs/post/">Post a job</a></li><li><a href="/submit-event/">Submit an event</a></li><li><a href="/advertise/">Advertise</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></div>
     </div>
-    <div class="legal"><span>&copy; <span id="yr">${new Date().getFullYear()}</span> Johns Creek List. Independent and not affiliated with the City of Johns Creek.</span><span><a href="mailto:hello@johnscreeklist.com">hello@johnscreeklist.com</a> &nbsp; <a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/about/">About</a></span></div>
+    <div class="legal"><span>&copy; <span id="yr">${new Date().getFullYear()}</span> Johns Creek List. Independent and not affiliated with the City of Johns Creek.</span><span><a href="mailto:hello@johnscreeklist.com">hello@johnscreeklist.com</a> &nbsp; <a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="/photo-credits/">Photo credits</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/about/">About</a></span></div>
   </div>
 </footer>`;
 
+// Homepage hero scene: tree line, footbridge and slow layered creek water (CSS in extra.css, off under prefers-reduced-motion).
+const HERO_SCENE = '<div class="jc-scene" aria-hidden="true"><svg class="jc-trees" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" focusable="false"><path d="M-30 170 L-30 112 C-39 71 -7 58 28 58 C63 58 95 71 86 112 C44 68 77 54 113 54 C148 54 182 68 172 112 C129 68 155 53 184 53 C213 53 240 68 232 112 C189 70 219 56 252 56 C284 56 314 70 306 112 C259 76 306 65 356 65 C407 65 454 76 440 112 C373 84 401 75 431 75 C460 75 488 84 480 112 C442 89 481 82 523 82 C566 82 605 89 594 112 C533 87 563 79 595 79 C627 79 657 87 648 112 C609 80 644 69 682 69 C720 69 755 80 745 112 C692 70 730 56 771 56 C812 56 850 70 839 112 C781 69 828 54 879 54 C929 54 976 69 963 112 C893 66 929 51 968 51 C1007 51 1043 66 1032 112 C984 70 1029 56 1077 56 C1125 56 1170 70 1157 112 C1103 80 1138 70 1176 70 C1214 70 1249 80 1239 112 C1199 89 1225 81 1254 81 C1282 81 1309 89 1301 112 C1270 89 1302 81 1335 81 C1369 81 1401 89 1392 112 C1350 86 1379 77 1410 77 C1441 77 1470 86 1462 112 C1416 76 1447 64 1480 64 C1513 64 1543 76 1535 112 L1470 170 Z" fill="#2B6C80" opacity=".36"/><path d="M-30 170 L-30 136 C-40 103 -5 92 33 92 C71 92 107 103 96 136 C38 102 91 90 148 90 C205 90 258 102 243 136 C170 106 201 96 234 96 C267 96 298 106 289 136 C252 113 290 106 330 106 C369 106 407 113 396 136 C347 120 403 114 462 114 C521 114 577 120 561 136 C494 120 528 115 564 115 C601 115 635 120 625 136 C587 112 621 103 658 103 C695 103 729 112 719 136 C667 108 712 98 759 98 C807 98 851 108 839 136 C770 99 823 87 879 87 C935 87 988 99 973 136 C912 101 964 90 1020 90 C1076 90 1128 101 1113 136 C1043 105 1097 95 1155 95 C1213 95 1267 105 1251 136 C1181 114 1222 107 1266 107 C1310 107 1351 114 1339 136 C1284 119 1316 113 1350 113 C1384 113 1415 119 1406 136 C1361 121 1405 116 1453 116 C1501 116 1545 121 1532 136 L1470 170 Z" fill="#0C2A38" opacity=".94"/><g class="jc-bridge" transform="translate(0 -15)" fill="none" stroke="#CBE2F1" stroke-linecap="round"><path d="M842 150 Q930 118 1018 150" stroke-width="3.2"/><path d="M850 136 Q930 106 1010 136" stroke-width="1.6"/><path d="M866 131v13M888 123.500v13M909 119v13M930 117.500v13M951 119v13M972 123.500v13M994 131v13" stroke-width="1.4"/></g></svg><i class="jc-w jc-w1"></i><i class="jc-w jc-w2"></i><i class="jc-w jc-w3"></i></div>';
 const HOME_ICONS = {
   eat: '<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5m4-5v5M17 3c-2 2-3 4-3 7h3v11"/>', fun: '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/>',
   park: '<path d="M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5"/>', shop: '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>', home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
@@ -285,7 +289,7 @@ const areaName = (a) => String(a || "").replace(/^nearby - /i, "").replace(/ \(n
 const AREA_COUNTS = {}; places.forEach(p => { const a = areaName(p.area); if (a) AREA_COUNTS[a] = (AREA_COUNTS[a] || 0) + 1; });
 const areaUrl = (a) => { const n = areaName(a); if (!n) return ""; return AREA_COUNTS[n] >= 3 ? `/areas/${slugify(n)}/` : ""; };
 // Header image for an area page: src/covers/area-<slug>.jpg (palette gradients from scripts/make-gradients.py)
-const areaImg = (a) => { const n = areaName(a); const f = `area-${slugify(n)}`; return n && fs.existsSync(path.join(SRC, "covers", f + ".jpg")) ? `/assets/covers/${f}.jpg` : ""; };
+const areaImg = (a) => { const n = areaName(a); const f = `area-${slugify(n)}`; if (n && photo(f)) return photo(f); return n && fs.existsSync(path.join(SRC, "covers", f + ".jpg")) ? `/assets/covers/${f}.jpg` : ""; };
 // Every listing gets a photo: its own Featured photo, a landmark photo, or a category photo from src/types/<key>.jpg
 const TYPE_RULES = [
   [/hvac|heating|air cond/i, "hvac"], [/plumb/i, "plumber"], [/electric/i, "electrician"], [/roof/i, "roofer"], [/mover|moving/i, "movers"], [/tree|stump/i, "tree"], [/pool/i, "pool"], [/garage door|overhead door/i, "garage"], [/landscap|lawn/i, "landscaping"], [/handyman/i, "handyman"], [/carpet/i, "carpet"], [/clean|maid/i, "cleaning"], [/paint(?!.*pottery)/i, "painter"], [/pest/i, "pest"], [/remodel|construction|design and/i, "remodel"], [/auto|collision|car |detailing|tire/i, "auto"],
@@ -360,7 +364,7 @@ const GUIDES_EMPTY = `<div class="m-empty"><div><strong>The first Johns Creek gu
   const counts = Object.fromEntries(CATS.map(c => [c.id, places.filter(p => p.cat === c.id).length]));
   const lead = posts[0], minis = posts.slice(1, 3), rest = posts.slice(3, 9);
   const hi = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HOME_ICONS[k]}</svg>`;
-  const cv = (slug) => fs.existsSync(path.join(SRC, "covers", slug + ".jpg")) ? `/assets/covers/${slug}.jpg` : "";
+  const cv = (slug) => photo(slug) || (fs.existsSync(path.join(SRC, "covers", slug + ".jpg")) ? `/assets/covers/${slug}.jpg` : "");
   const heroImg = ["home-hero", "hero-flow"].map(cv).find(Boolean) || ""; // soft palette gradient (scripts/make-gradients.py)
   const homeCats = [["eat", "Restaurants", "restaurants"], ["fun", "Things to do", "things-to-do"], ["park", "Parks and trails", "parks"], ["shop", "Shopping", "shopping"], ["home", "Home services", "home"], ["health", "Health", "health"], ["beauty", "Beauty and spas", "beauty"]].filter(c => counts[c[2]]);
   const homeAreas = [["Medley", "/medley/", "area-medley", "Shops, dining and The Plaza"], ["Medlock Bridge", "/areas/medlock-bridge/", "area-medlock-bridge", "The city's main corridor"], ["Medlock Crossing", "/medlock-crossing/", "area-medlock-crossing", "Movies, dinner and errands"], ["Newtown Park", "/places/newtown-park/", "area-newtown", "Trails, courts and concerts"]];
@@ -371,7 +375,7 @@ const GUIDES_EMPTY = `<div class="m-empty"><div><strong>The first Johns Creek gu
   const season = []; // slugs of seasonal guides to promote on the homepage (none yet)
   const evCard = (e) => { const d = new Date(e.start + "T12:00:00"); return `<a class="m-ev" href="/events/#${e.slug}"><div class="ph">${e.image ? `<img src="${e.image}" alt="" loading="lazy" width="400" height="300">` : ""}<div class="d"><i>${d.toLocaleDateString("en-US", { month: "short" })}</i><b>${d.getDate()}</b></div></div><div class="tx"><strong>${esc(e.title)}</strong><small>${hi("pin")}${esc(e.venue || "Johns Creek")}</small></div></a>`; };
   const body = `
-<section class="m-hero"${heroImg ? ` style="background-image:url(${heroImg})"` : ""}><div class="wrap"><div class="m-kicker">Johns Creek, Georgia</div>
+<section class="m-hero m-hero-creek"${heroImg ? ` style="background-image:url(${heroImg})"` : ""}>${HERO_SCENE}<div class="wrap"><div class="m-kicker">Johns Creek, Georgia</div>
   <h1>Find the best of Johns Creek</h1>
   <p>${places.length}+ restaurants, shops and local businesses across Johns Creek, GA, plus what's happening this week.</p>
   <form class="m-search" role="search" action="/directory/" method="get"><label>${hi("srch")}<span class="sr">Search</span><input name="q" type="search" placeholder="Search sushi, plumbers, parks..."></label><button type="submit">Search</button></form>
@@ -496,7 +500,7 @@ function listDataBlock(list, h1) {
 }
 // ---------- Directory (all) ----------
 function directoryPage({ urlPath, crumbs, h1, sub, title, description, list, showFilters = true, intro = "", heroImg = "" }) {
-  if (heroImg && !fs.existsSync(path.join(SRC, heroImg.replace("/assets/", "")))) heroImg = "";
+  { const ph = heroImg && photo(path.basename(heroImg, ".jpg")); if (ph) heroImg = ph; else if (heroImg && !fs.existsSync(path.join(SRC, heroImg.replace("/assets/", "")))) heroImg = ""; }
   list = [...list.filter(p => p.premium), ...list.filter(p => !p.premium)];
   const cats = CATS.filter(c => list.some(p => p.cat === c.id));
   const heroExtra = showFilters ? `<div class="search page-search"><label for="dir-q" style="flex:1;display:flex"><span class="sr">Search the directory</span><input id="dir-q" type="search" placeholder="Search by name, cuisine or type"></label><span class="page-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></div>
@@ -811,7 +815,7 @@ ${p.premium ? `<div class="wrap"><div class="feat-cust"><span class="feat-star" 
     <section class="faq" id="faq"><h2>Frequently asked questions</h2>${p.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</section>
     <section class="sources"><h2 style="font-size:20px">Sources</h2><ul>${p.sources.map(s => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a></li>`).join("")}</ul>
     <p>Details on developments and schools can change. We update this guide as new information is announced. Spot something out of date? <a href="/submit-event/">Send us a tip</a>.</p></section>
-    <div class="author-box"><span class="logo-tile"><svg width="36" height="36" viewBox="0 0 64 64"><use href="#logo"/></svg></span><span>Written by the Johns Creek List team, an independent local guide covering Johns Creek, Georgia.</span></div>
+    <div class="author-box"><span class="logo-tile"><svg width="46" height="46" viewBox="0 0 64 64"><use href="#logo"/></svg></span><span>Written by the Johns Creek List team, an independent local guide covering Johns Creek, Georgia.</span></div>
     ${others.length ? `<div class="related"><h2>Keep reading</h2><div class="post-grid">${others.map(postCard).join("")}</div></div>` : ""}
   </article>
   <aside><div class="sticky-rail">
@@ -880,7 +884,7 @@ for (const [key, d] of Object.entries(DISTRICTS)) {
     ${pg.faqs && pg.faqs.length ? `<section class="faq" id="faq"><h2>Frequently asked questions</h2>${pg.faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${f.a}</p></details>`).join("")}</section>` : ""}
     <div class="related"><h2>More in our ${esc(d.name)} guide</h2><ul class="guide-links">${others.map(x => `<li><a href="/${key}/${x.slug ? x.slug + "/" : ""}">${esc(x.h1)}</a></li>`).join("")}</ul></div>
     ${d.sources ? `<section class="sources"><h2 style="font-size:20px">Sources</h2><ul>${d.sources.map(s => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a></li>`).join("")}</ul><p>Hours, menus and event dates change. Spot something out of date? Email <a href="mailto:hello@johnscreeklist.com">hello@johnscreeklist.com</a></p></section>` : ""}
-    <div class="author-box"><span class="logo-tile"><svg width="36" height="36" viewBox="0 0 64 64"><use href="#logo"/></svg></span><span>Written by the Johns Creek List team, an independent local guide covering Johns Creek, Georgia. Not affiliated with ${esc(d.name)}.</span></div>
+    <div class="author-box"><span class="logo-tile"><svg width="46" height="46" viewBox="0 0 64 64"><use href="#logo"/></svg></span><span>Written by the Johns Creek List team, an independent local guide covering Johns Creek, Georgia. Not affiliated with ${esc(d.name)}.</span></div>
   </article>
   <aside><div class="sticky-rail">
     ${glance}
@@ -1347,6 +1351,16 @@ const faqLD = (faqs) => ({ "@context": "https://schema.org", "@type": "FAQPage",
     <p>Johns Creek List is independent and is not affiliated with the City of Johns Creek. For city services, permits or emergencies, contact the <a href="https://johnscreekga.gov" rel="noopener">City of Johns Creek</a> directly, or call 911 in an emergency.</p></div></div>`, jsonld: [crumbsLD(crumbs), { "@context": "https://schema.org", "@type": "ContactPage", name: "Contact Johns Creek List", url: SITE + "/contact/" }] }), "0.4");
 }
 {
+  const crumbs = [["Home", "/"], ["Photo credits", "/photo-credits/"]];
+  const pc = fs.existsSync(path.join(SRC, "data/photo-credits.json")) ? json("data/photo-credits.json") : { photos: [] };
+  add("/photo-credits/", layout({ title: "Photo Credits | Johns Creek List", description: "Credits and licenses for the place photos used on JohnsCreekList.com.", urlPath: "/photo-credits/",
+    body: pageHead(crumbs, "Photo credits", "") + `<div class="wrap" style="padding:44px 0"><div class="prose prose-narrow">
+    <p>The place photos behind our page headers and area tiles come from Wikimedia Commons. Every photo was changed for this site: each one was cropped, blurred and tinted. Thank you to the photographers who share their work.</p>
+    <ul class="credit-list">${pc.photos.map(c => `<li><strong>${esc(c.place)}</strong><span>&ldquo;<a href="${c.source}" rel="noopener">${esc(c.title)}</a>&rdquo; by ${esc(c.author)}, licensed under <a href="${c.licenseUrl}" rel="noopener license">${esc(c.license)}</a>. Cropped, blurred and tinted. Used on: ${esc(c.usedOn)}.</span></li>`).join("")}</ul>
+    <p>Photos shared under CC BY-SA 4.0 stay under that license in their edited form, so you may reuse our edited versions under the same terms. Photos on individual business listings are supplied by the business. Questions about a photo? Email <a href="mailto:hello@johnscreeklist.com">hello@johnscreeklist.com</a></p>
+    </div></div>`, jsonld: [crumbsLD(crumbs)] }), "0.2");
+}
+{
   const crumbs = [["Home", "/"], ["Terms of use", "/terms/"]];
   add("/terms/", layout({ title: "Terms of Use | Johns Creek List", description: "The terms that apply to using JohnsCreekList.com.", urlPath: "/terms/",
     body: pageHead(crumbs, "Terms of use", "") + `<div class="wrap" style="padding:44px 0"><div class="prose prose-narrow">
@@ -1383,7 +1397,7 @@ write("404.html", layout({ title: "Page not found | Johns Creek List", descripti
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
 fs.writeFileSync(path.join(OUT, "assets/site.css"), read("assets/base.css") + read("assets/extra.css") +"\n.foot-h{font-size:14px;color:#fff;margin:0 0 14px;font-weight:600;font-family:var(--sans)}\n.h4{font-family:var(--serif);font-weight:500;font-size:22px;margin:2px 0 0;line-height:1.2}\n");
 for (const f of ["main.js", "config.js"]) fs.copyFileSync(path.join(SRC, "assets", f), path.join(OUT, "assets", f));
-for (const f of fs.readdirSync(path.join(SRC, "static"))) fs.copyFileSync(path.join(SRC, "static", f), path.join(OUT, f.startsWith("asset-") ? "assets/" + f.slice(6) : f));
+for (const f of fs.readdirSync(path.join(SRC, "static"))) if (f === "photos") { fs.mkdirSync(path.join(OUT, "photos"), { recursive: true }); for (const g of fs.readdirSync(path.join(SRC, "static/photos"))) fs.copyFileSync(path.join(SRC, "static/photos", g), path.join(OUT, "photos", g)); } else fs.copyFileSync(path.join(SRC, "static", f), path.join(OUT, f.startsWith("asset-") ? "assets/" + f.slice(6) : f));
 
 if (fs.existsSync(path.join(SRC, "events"))) { fs.mkdirSync(path.join(OUT, "assets/events"), { recursive: true }); for (const f of fs.readdirSync(path.join(SRC, "events"))) fs.copyFileSync(path.join(SRC, "events", f), path.join(OUT, "assets/events", f)); }
 if (fs.existsSync(path.join(SRC, "premium"))) { fs.mkdirSync(path.join(OUT, "assets/premium"), { recursive: true }); for (const f of fs.readdirSync(path.join(SRC, "premium"))) fs.copyFileSync(path.join(SRC, "premium", f), path.join(OUT, "assets/premium", f)); }

@@ -47,8 +47,8 @@
   header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
   header.site .wrap{display:flex;align-items:center;gap:32px;height:76px}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none!important}
-  .logo-tile{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;background:radial-gradient(80% 80% at 85% 10%, #9AC44B 0%, rgba(95,161,207,0) 70%),linear-gradient(140deg,#12344A,#0B2231);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 14px -8px rgba(11,34,49,.7)}
-  .logo-tile svg{transform:translate(0,1px)}
+  .logo-tile{width:46px;height:46px;border-radius:12px;display:block;flex:none;overflow:hidden;color:#fff;background:#12344A}
+  .logo-tile svg{display:block;width:100%;height:100%}
   .logo-tile-light{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
   .brand-name{font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:-.01em;line-height:1;color:var(--green-900)}
   .brand-name span{display:block;font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.04em;color:var(--muted);margin-top:5px}

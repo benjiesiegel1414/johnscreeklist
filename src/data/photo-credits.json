@@ -1,0 +1,68 @@
+{
+  "note": "All photos were cropped, blurred and tinted for use on JohnsCreekList.com.",
+  "photos": [
+    {
+      "place": "Autrey Mill Nature Preserve and Heritage Center",
+      "title": "Visitor Center at Autrey Mill",
+      "author": "Csteche1",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Visitor_Center_at_Autrey_Mill.jpg",
+      "files": [
+        "home-hero.jpg",
+        "area-old-alabama.jpg",
+        "head-things-to-do.jpg"
+      ],
+      "usedOn": "Homepage, Old Alabama area and Things to Do"
+    },
+    {
+      "place": "Johns Creek Walk, Medlock Bridge Road",
+      "title": "Johns Creek Walk, March 2017",
+      "author": "Thomson200",
+      "license": "CC0 1.0 Universal (public domain dedication)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Johns_Creek_Walk,_March_2017.jpg",
+      "files": [
+        "area-medlock-bridge.jpg",
+        "head-directory.jpg"
+      ],
+      "usedOn": "Medlock Bridge area, Areas index and Directory"
+    },
+    {
+      "place": "12000 Findley Road, Technology Park",
+      "title": "Johns Creek Georgia City Hall",
+      "author": "Thomson200",
+      "license": "CC0 1.0 Universal (public domain dedication)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Johns_Creek_Georgia_City_Hall.JPG",
+      "files": [
+        "area-technology-park.jpg"
+      ],
+      "usedOn": "Technology Park area"
+    },
+    {
+      "place": "11460 Johns Creek Parkway",
+      "title": "11460 Johns Creek Pkwy, Johns Creek, GA Nov 2017",
+      "author": "Thomson200",
+      "license": "CC0 1.0 Universal (public domain dedication)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:11460_Johns_Creek_Pkwy,_Johns_Creek,_GA_Nov_2017.jpg",
+      "files": [
+        "area-johns-creek-town-center.jpg"
+      ],
+      "usedOn": "Johns Creek Town Center area"
+    },
+    {
+      "place": "Dr. Robert E. Fulton Regional Library at Ocee",
+      "title": "Dr Robert E Fulton Regional Library, Ocee, Johns Creek, Oct 2017",
+      "author": "Wikimedia Commons contributor (named on the source page)",
+      "license": "CC0 1.0 Universal (public domain dedication)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Dr_Robert_E_Fulton_Regional_Library,_Ocee,_Johns_Creek,_Oct_2017.jpg",
+      "files": [
+        "area-ocee.jpg"
+      ],
+      "usedOn": "Ocee area"
+    }
+  ]
+}
