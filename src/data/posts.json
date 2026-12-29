@@ -1,1 +1,70 @@
-[]
+[
+ {
+  "slug": "johns-creek-parks-guide",
+  "title": "Johns Creek Parks Guide: Every City Park, Trail and River Spot",
+  "h1": "Johns Creek parks guide: every city park, trail and river spot",
+  "seoTitle": "Johns Creek Parks Guide 2027: Every Park, Trail, Dog Park and River Spot",
+  "description": "A guide to every park in Johns Creek, GA: Cauley Creek, Newtown, Shakerag, Ocee, Autrey Mill and the Chattahoochee River units, with addresses, hours, trails and fees.",
+  "category": "Parks and Outdoors",
+  "published": "2026-12-29",
+  "updated": "2026-12-29",
+  "readMins": 5,
+  "coverAlt": "Paved walking trail and a wooden footbridge in a pine-shaded park in the morning light",
+  "faq": [
+   {
+    "q": "What time do Johns Creek parks open and close?",
+    "a": "City of Johns Creek parks are open daily from 6 a.m. to midnight and are closed from midnight to 6 a.m. Autrey Mill Nature Preserve grounds are open 8 a.m. to 9 p.m. The Chattahoochee River National Recreation Area units are run by the National Park Service and keep their own hours."
+   },
+   {
+    "q": "Are Johns Creek parks free?",
+    "a": "Yes. City parks and Autrey Mill Nature Preserve are free to visit. The National Park Service charges $5 for a one-day pass or $40 for an annual pass at its Chattahoochee River units, including Jones Bridge and Abbotts Bridge, and does not accept cash."
+   },
+   {
+    "q": "What is the best walking trail in Johns Creek?",
+    "a": "For a long, flat walk, the 3.1-mile rubberized loop at Cauley Creek Park is the longest paved option and connects to the Rogers Bridge pedestrian bridge over the Chattahoochee River. For a natural-surface hike, try the Jones Bridge Unit of the Chattahoochee River National Recreation Area or the 3-plus miles of trails at Autrey Mill."
+   },
+   {
+    "q": "Are dogs allowed in Johns Creek parks?",
+    "a": "Yes. The city requires pets to be leashed in parks except in designated areas, and owners must clean up after them. The Newtown Dog Park inside Newtown Park is the city's off-leash area."
+   },
+   {
+    "q": "Where can I play pickleball in Johns Creek?",
+    "a": "Newtown Park has six pickleball courts and Cauley Creek Park has five. The city sets aside free-play times with no rentals, including weekdays from 6 p.m. to 9 p.m. and Saturdays from 8 a.m. to noon at Newtown Park. Check the city park pages for current times at each park."
+   }
+  ],
+  "sources": [
+   {
+    "name": "City of Johns Creek: Parks",
+    "url": "https://johnscreekga.gov/recreation-parks/parks"
+   },
+   {
+    "name": "City of Johns Creek: Cauley Creek Park",
+    "url": "https://johnscreekga.gov/parks/cauley-creek-park"
+   },
+   {
+    "name": "City of Johns Creek: Newtown Park",
+    "url": "https://www.johnscreekga.gov/parks/newtown-park"
+   },
+   {
+    "name": "City of Johns Creek: Shakerag Park",
+    "url": "https://johnscreekga.gov/residents/maps/parks-recreation-maps/shakerag-park"
+   },
+   {
+    "name": "City of Johns Creek: Recreation and Parks FAQs",
+    "url": "https://johnscreekga.gov/community/faqs/recreation-parks-faqs"
+   },
+   {
+    "name": "Autrey Mill Nature Preserve: Hours",
+    "url": "https://autreymill.org/about/hours/"
+   },
+   {
+    "name": "National Park Service: Chattahoochee River NRA fees and passes",
+    "url": "https://www.nps.gov/chat/planyourvisit/fees.htm"
+   },
+   {
+    "name": "National Park Service: Jones Bridge boat launch",
+    "url": "https://www.nps.gov/places/jones-bridge-boat-launch.htm"
+   }
+  ]
+ }
+]

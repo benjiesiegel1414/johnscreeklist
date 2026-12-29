@@ -807,7 +807,7 @@ ${p.premium ? `<div class="wrap"><div class="feat-cust"><span class="feat-star" 
     const content = read(`content/blog/${p.slug}.html`);
     const toc = [...content.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)];
     const others = relatedPosts(p, 6);
-    const body = pageHead(crumbsP, esc(p.h1), "", `<div class="article-meta"><span>By Johns Creek List staff</span><span>Published <time datetime="${p.published}">${fmtDate(p.published)}</time></span>${p.updated !== p.published ? `<span>Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time></span>` : ""}<span>${p.readMins} min read</span></div>`, coverFile(p)) + `<div class="wrap">${sponsor()}</div>
+    const body = pageHead(crumbsP, esc(p.h1), "", `<div class="article-meta"><span>By Ben Siegel</span><span>Published <time datetime="${p.published}">${fmtDate(p.published)}</time></span>${p.updated !== p.published ? `<span>Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time></span>` : ""}<span>${p.readMins} min read</span></div>`, coverFile(p)) + `<div class="wrap">${sponsor()}</div>
 <div class="wrap body-grid">
   <article class="prose">
     ${coverFile(p) ? `<figure class="cover">${coverImg(p, true)}</figure>` : ""}
@@ -815,7 +815,7 @@ ${p.premium ? `<div class="wrap"><div class="feat-cust"><span class="feat-star" 
     <section class="faq" id="faq"><h2>Frequently asked questions</h2>${p.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</section>
     <section class="sources"><h2 style="font-size:20px">Sources</h2><ul>${p.sources.map(s => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a></li>`).join("")}</ul>
     <p>Details on developments and schools can change. We update this guide as new information is announced. Spot something out of date? <a href="/submit-event/">Send us a tip</a>.</p></section>
-    <div class="author-box"><span class="logo-tile"><svg width="46" height="46" viewBox="0 0 64 64"><use href="#logo"/></svg></span><span>Written by the Johns Creek List team, an independent local guide covering Johns Creek, Georgia.</span></div>
+    <div class="author-box"><span class="logo-tile"><svg width="46" height="46" viewBox="0 0 64 64"><use href="#logo"/></svg></span><span>Written by Ben Siegel for Johns Creek List, an independent local guide covering Johns Creek, Georgia.</span></div>
     ${others.length ? `<div class="related"><h2>Keep reading</h2><div class="post-grid">${others.map(postCard).join("")}</div></div>` : ""}
   </article>
   <aside><div class="sticky-rail">
@@ -826,7 +826,7 @@ ${p.premium ? `<div class="wrap"><div class="feat-cust"><span class="feat-star" 
 <div class="wrap">${sponsor()}</div>${newsletter}`;
     const ld = [crumbsLD(crumbsP),
       { "@context": "https://schema.org", "@type": "NewsArticle", headline: p.title.slice(0, 110), description: p.description, datePublished: p.published, dateModified: p.updated, mainEntityOfPage: SITE + urlPath, image: [SITE + (coverFile(p) || "/assets/og.jpg")],
-        author: { "@type": "Organization", name: "Johns Creek List", url: SITE + "/about/" }, publisher: { "@id": SITE + "/#org" }, about: { "@type": "Place", name: "Johns Creek, Georgia" } },
+        author: { "@type": "Person", name: "Ben Siegel", url: SITE + "/about/" }, publisher: { "@id": SITE + "/#org" }, about: { "@type": "Place", name: "Johns Creek, Georgia" } },
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }];
     add(urlPath, layout({ title: p.seoTitle, description: p.description, urlPath, body, jsonld: ld, ogType: "article", article: p, image: coverFile(p) }), "0.8", p.updated);
   }
