@@ -1,6 +1,5 @@
 // JohnsCreekList.com static site generator. No dependencies.
 // Usage: node scripts/build.mjs
-// Optional env: SHEET_BUSINESSES_CSV, SHEET_EVENTS_CSV (published Google Sheet CSV URLs; only rows with Approved = yes are published)
 import fs from "node:fs";
 import path from "node:path";
 
@@ -21,10 +20,6 @@ const absUrl = (u) => u.startsWith("/") ? SITE + u : u;
 const payLink = (stripeUrl, topic) => stripeUrl || `/contact/?topic=${topic}#paid-options`;
 // ---------- Google Sheet (submissions) ----------
 // Published "Public" CSV tabs of the JohnsCreekList Submissions sheet (approved rows only, no contact info).
-// Leave empty until the sheet exists; the workflow can also pass these as SHEET_*_CSV variables.
-const SHEET_BUSINESSES_CSV_DEFAULT = "";
-const SHEET_FEATURED_CSV_DEFAULT = "";
-const SHEET_EVENTS_CSV_DEFAULT = "";
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 // Cache-busting version for CSS/JS: changes whenever their source changes.
 const ASSET_V = (() => { const h = (str) => { let x = 5381; for (let i = 0; i < str.length; i++) x = ((x * 33) ^ str.charCodeAt(i)) >>> 0; return x.toString(36); };
@@ -78,16 +73,26 @@ function parseCSV(text) {
   const [head, ...body] = rows;
   return body.filter(r => r.some(Boolean)).map(r => Object.fromEntries(head.map((h, i) => [h.trim().toLowerCase(), (r[i] || "").trim()])));
 }
-async function sheet(url) {
-  if (!url) return [];
-  try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(res.status);
-    return parseCSV(await res.text()).filter(r => /^(y|yes|true|1)$/i.test(r.approved || ""));
-  } catch (e) { console.warn("Sheet fetch failed:", url, e.message); return []; }
+// Approved submissions come from the "City Directory Forms" web app (?site=&tab= returns approved rows only, no contact info).
+// The last good copy is kept in src/data/sheet-cache/, so a Google hiccup never drops live listings.
+const SHEET_API = "https://script.google.com/macros/s/AKfycbwWkAXm9sR6HFkspBMHDWaGAz1WU8Wk4DlR3V9mW0y4htsNp1kFU3fZB5xks4R4kdI5/exec";
+const SHEET_SITE = "johnscreeklist";
+async function sheet(tab) {
+  const dir = path.join(SRC, "data/sheet-cache"), file = path.join(dir, tab.toLowerCase() + ".csv");
+  const approved = (t) => parseCSV(t).filter(r => /^(y|yes|true|1)$/i.test(r.approved || ""));
+  if (SHEET_API) for (let i = 0; i < 3; i++) {
+    try {
+      const res = await fetch(`${SHEET_API}?site=${SHEET_SITE}&tab=${tab}`, { signal: AbortSignal.timeout(30000) });
+      const text = await res.text();
+      if (!res.ok || !/^"(business|event)_name",/.test(text)) throw new Error("bad reply " + res.status);
+      fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(file, text);
+      return approved(text);
+    } catch (e) { console.warn("Sheet fetch failed:", tab, e.message); await new Promise(r => setTimeout(r, 3000)); }
+  }
+  return fs.existsSync(file) ? approved(fs.readFileSync(file, "utf8")) : [];
 }
 const CAT_MAP = { "pets and vets": "pets", pets: "pets", restaurant: "restaurants", restaurants: "restaurants", "home services": "home", health: "health", "health and medical": "health", "real estate": "realestate", shopping: "shopping", "kids and classes": "kids", "kids and schools": "kids", "fitness": "fitness", "things to do": "things-to-do", "parks and trails": "parks", "professional services": "services", "beauty and wellness": "beauty", schools: "schools", school: "schools" };
-const sheetBiz = await sheet(process.env.SHEET_BUSINESSES_CSV || SHEET_BUSINESSES_CSV_DEFAULT);
+const sheetBiz = await sheet("Businesses");
 const CAT_IDS = ["restaurants", "things-to-do", "parks", "arts", "shopping", "nearby", "home", "health", "realestate", "pets", "kids", "schools", "fitness", "beauty", "services", "coming-soon"];
 const catOf = (v) => { const k = String(v || "").toLowerCase().trim(); return CAT_IDS.includes(k) ? k : CAT_MAP[k] || "services"; };
 const hoursFromRow = (r) => r.hours || "";
@@ -103,7 +108,7 @@ for (const r of sheetBiz) {
 // Editorial takes for listings that come from the Businesses sheet.
 { const TX = json("data/takes-extra.json"); for (const p of places) if (!p.take && TX[p.slug]) Object.assign(p, TX[p.slug]); }
 // Paid Featured listings (from the Featured Public tab): upgrade an existing listing or create a new one.
-const sheetFeatured = await sheet(process.env.SHEET_FEATURED_CSV || SHEET_FEATURED_CSV_DEFAULT);
+const sheetFeatured = await sheet("Featured");
 const PREMIUM_DIR = path.join(SRC, "premium");
 for (const r of sheetFeatured) {
   const name = r.business_name; if (!name) continue;
@@ -140,7 +145,7 @@ for (const r of sheetFeatured) {
   if (!p.logo) p.logo = keepLogo;
   if (!p.photos.length) p.photos = keepPhotos;
 }
-const sheetEvents = await sheet(process.env.SHEET_EVENTS_CSV || SHEET_EVENTS_CSV_DEFAULT);
+const sheetEvents = await sheet("Events");
 for (const r of sheetEvents) {
   if (!r.event_name || !r.start_date) continue;
   events.push({ slug: slugify(r.event_name + "-" + r.start_date), title: r.event_name, start: r.start_date, end: r.end_date || r.start_date, venue: r.venue || "", address: r.address || "", desc: r.description || "", url: r.link || "" });
